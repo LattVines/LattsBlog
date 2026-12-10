@@ -156,7 +156,10 @@ permalink: /gamedev/
       for (var i = 0; i < wrappers.length; i++) {
         var s = Math.min(1, wrappers[i].clientWidth / W);
         var frame = wrappers[i].querySelector('iframe');
-        if (frame) frame.style.transform = s < 1 ? 'scale(' + s + ')' : '';
+        if (frame) {
+          frame.style.transformOrigin = '0 0';
+          frame.style.transform = s < 1 ? 'scale(' + s + ')' : '';
+        }
         wrappers[i].style.height = Math.round(H * s) + 'px';
       }
     }
