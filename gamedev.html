@@ -148,6 +148,24 @@ permalink: /gamedev/
 </div>
 
 <script>
+  // itch.io widgets are a fixed 552x167; shrink them as a whole to fit narrow screens
+  (function () {
+    var W = 552, H = 167;
+    function fit() {
+      var wrappers = document.querySelectorAll('.game-frame-wrapper');
+      for (var i = 0; i < wrappers.length; i++) {
+        var s = Math.min(1, wrappers[i].clientWidth / W);
+        var frame = wrappers[i].querySelector('iframe');
+        if (frame) frame.style.transform = s < 1 ? 'scale(' + s + ')' : '';
+        wrappers[i].style.height = Math.round(H * s) + 'px';
+      }
+    }
+    fit();
+    window.addEventListener('resize', fit);
+  })();
+</script>
+
+<script>
   document.addEventListener('DOMContentLoaded', function () {
     const iframes = document.querySelectorAll('iframe.lazy-itch');
     let index = 0;

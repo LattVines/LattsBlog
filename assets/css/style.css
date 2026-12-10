@@ -309,6 +309,7 @@ a { color: var(--orange); }
 .lazy-itch {
   position: relative;
   z-index: 10;
+  transform-origin: 0 0; /* scaled down on narrow screens (gamedev.html) */
   opacity: 0;
   transition: opacity 0.5s;
 }
