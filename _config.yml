@@ -1,0 +1,12 @@
+title: Latt's Blog
+url: "https://lattvines.github.io"
+baseurl: "/LattsBlog"
+permalink: /:categories/:year/:month/:day/:title/
+
+plugins:
+  - jekyll-feed
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
