@@ -12,6 +12,91 @@
     });
   }
 
+  /* ---------- Menu letter heat ----------
+     Each letter has its own temperature (0 = orange, 1 = white-hot).
+     The letter under the cursor heats to white, neighbours get warm, and
+     letters heat up fast but cool down slowly. */
+  var HEAT_BASE = 0.45;    // whole word warms this much while hovered
+  var HEAT_FALLOFF = 0.35; // heat lost per letter-width away from cursor
+  var HEAT_UP = 0.35;      // fraction of the gap closed per frame when heating
+  var COOL_DOWN = 0.045;   // ...and when cooling
+
+  var nav = document.querySelector('.site-nav');
+  if (nav) initHeat(nav);
+
+  function initHeat(nav) {
+    var letters = [];
+    var running = false;
+    var last = 0;
+
+    var links = nav.querySelectorAll('a');
+    for (var i = 0; i < links.length; i++) setupLink(links[i]);
+    nav.classList.add('heat');
+
+    function setupLink(a) {
+      var text = a.textContent.trim();
+      var mine = [];
+      a.setAttribute('aria-label', text);
+      a.textContent = '';
+      for (var j = 0; j < text.length; j++) {
+        var span = document.createElement('span');
+        span.setAttribute('aria-hidden', 'true');
+        span.textContent = text[j];
+        a.appendChild(span);
+        var L = { el: span, heat: 0, target: 0 };
+        mine.push(L);
+        letters.push(L);
+      }
+      function setAll(t) { for (var k = 0; k < mine.length; k++) mine[k].target = t; kick(); }
+      a.addEventListener('mousemove', function (e) {
+        for (var k = 0; k < mine.length; k++) {
+          var r = mine[k].el.getBoundingClientRect();
+          var d = Math.abs(e.clientX - (r.left + r.width / 2)) / (r.width || 1);
+          mine[k].target = Math.max(HEAT_BASE, 1 - d * HEAT_FALLOFF);
+        }
+        kick();
+      });
+      a.addEventListener('mouseleave', function () { setAll(0); });
+      a.addEventListener('focus', function () { setAll(1); });
+      a.addEventListener('blur', function () { setAll(0); });
+    }
+
+    function kick() {
+      if (running) return;
+      running = true;
+      last = performance.now();
+      requestAnimationFrame(step);
+    }
+
+    function step(now) {
+      var frames = Math.min((now - last) / 16.7, 4);
+      last = now;
+      var busy = false;
+      for (var i = 0; i < letters.length; i++) {
+        var L = letters[i];
+        var rate = L.target > L.heat ? HEAT_UP : COOL_DOWN;
+        L.heat += (L.target - L.heat) * (1 - Math.pow(1 - rate, frames));
+        if (Math.abs(L.target - L.heat) < 0.004) L.heat = L.target;
+        else busy = true;
+        paint(L);
+      }
+      if (busy) requestAnimationFrame(step);
+      else running = false;
+    }
+
+    function paint(L) {
+      var h = L.heat;
+      if (h <= 0) { L.el.style.color = ''; L.el.style.textShadow = ''; return; }
+      // orange -> yellow-orange -> white
+      var g = Math.round(127 + 128 * h);
+      var b = Math.round(17 + 238 * h * h);
+      L.el.style.color = 'rgb(255,' + g + ',' + b + ')';
+      L.el.style.textShadow =
+        '0 0 ' + (3 + 4 * h).toFixed(1) + 'px rgba(255,140,20,' + (0.9 * h).toFixed(2) + '),' +
+        '0 0 ' + (6 + 9 * h).toFixed(1) + 'px rgba(255,90,0,' + (0.6 * h).toFixed(2) + ')';
+    }
+  }
+
   /* ---------- Masonry card sizing ----------
      Width (column span) comes from the image's shape, or the summary length
      for text-only posts. Height comes from measuring the card. */
