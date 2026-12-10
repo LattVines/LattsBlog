@@ -53,11 +53,37 @@ a { color: var(--orange); }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: url("../img/header.png") repeat-x top left;
   min-height: 150px;
 }
 
+/* Blur for content scrolling under the header. Reaches past the rough
+   bottom edge and fades out, so content comes into focus as it emerges. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(100% + 50px);
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 75px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 75px), transparent 100%);
+}
+
+/* Header graphic sits above the blur layer so the graphic itself stays sharp */
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("../img/header.png") repeat-x top left;
+}
+
 .header-inner {
+  position: relative;
+  z-index: 1;
   max-width: 1700px;
   margin: 0 auto;
   padding: 26px clamp(16px, 4vw, 50px) 40px;
