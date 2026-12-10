@@ -103,10 +103,7 @@ a { color: var(--orange); }
 /* ---------- Footer ---------- */
 .site-footer {
   position: relative;
-  height: 110px;
-  background: #110d18 url("../img/footer.jpeg") repeat-x top left;
-  border-top: 3px solid #d9650c;
-  box-shadow: 0 -4px 18px 3px rgba(255, 110, 0, 0.55);
+  height: 104px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -114,7 +111,21 @@ a { color: var(--orange); }
   padding: 0 16px;
 }
 
+/* Eroded footer graphic on its own layer so drop-shadow can trace the
+   transparent top edge (box-shadow would only follow a flat rectangle).
+   Previous flat tile kept at assets/img/footer.jpeg. */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../img/footer-eroded.png") repeat-x top left;
+  filter:
+    drop-shadow(0 -1px 2px rgba(255, 150, 40, 0.95))
+    drop-shadow(0 -3px 8px rgba(255, 100, 0, 0.7));
+}
+
 .site-footer p {
+  position: relative;
   margin: 0;
   font-size: 18px;
   color: var(--orange);
