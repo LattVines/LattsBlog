@@ -1,0 +1,9 @@
+---
+layout: default
+title: Latt's Blog
+---
+<div class="masonry">
+  {% for post in site.posts %}
+    {% include card.html post=post %}
+  {% endfor %}
+</div>

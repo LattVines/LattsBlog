@@ -1,0 +1,13 @@
+{% assign p = include.post %}
+{% if p.image %}
+<a class="card card-image" href="{{ p.url | relative_url }}">
+  <div class="card-media"><img src="{{ p.image | relative_url }}" alt="" loading="lazy"></div>
+  <h2 class="card-title">{{ p.title }}</h2>
+</a>
+{% else %}
+{% assign summary = p.summary | default: p.excerpt | strip_html | strip_newlines | truncate: 220 %}
+<a class="card card-text" href="{{ p.url | relative_url }}">
+  <p class="card-summary">{{ summary }}</p>
+  <h2 class="card-title">{{ p.title }}</h2>
+</a>
+{% endif %}

@@ -1,0 +1,19 @@
+{% assign u = page.url %}
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav class="site-nav" aria-label="Main">
+      <div class="nav-row">
+        <a href="{{ '/art/' | relative_url }}" {% if u contains '/art/' %}class="active"{% endif %}>art</a>
+        <a href="{{ '/gamedev/' | relative_url }}" {% if u == '/gamedev/' %}class="active"{% endif %}>gamedev</a>
+        <a href="{{ '/other/' | relative_url }}" {% if u == '/other/' %}class="active"{% endif %}>other</a>
+        <a href="{{ '/' | relative_url }}" {% if u == '/' or page.layout == 'post' %}class="active"{% endif %}>blog</a>
+      </div>
+      <div class="nav-row">
+        <a href="{{ '/about/' | relative_url }}" {% if u == '/about/' %}class="active"{% endif %}>about</a>
+        <a href="{{ '/contact/' | relative_url }}" {% if u == '/contact/' %}class="active"{% endif %}>contact</a>
+        <a href="{{ '/bookmarks/' | relative_url }}" {% if u == '/bookmarks/' %}class="active"{% endif %}>bookmarks</a>
+      </div>
+    </nav>
+  </div>
+</header>

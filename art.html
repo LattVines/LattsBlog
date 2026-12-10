@@ -1,0 +1,13 @@
+---
+layout: default
+title: art
+permalink: /art/
+---
+<div class="masonry">
+  {% assign pieces = site.art | sort: "date" | reverse %}
+  {% for piece in pieces %}
+  <a class="card card-image card-art" href="{{ piece.url | relative_url }}">
+    <div class="card-media"><img src="{{ piece.image | relative_url }}" alt="{{ piece.title | escape }}" loading="lazy"></div>
+  </a>
+  {% endfor %}
+</div>

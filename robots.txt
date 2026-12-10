@@ -1,0 +1,23 @@
+---
+layout: null
+permalink: /robots.txt
+---
+# HUMANS ONLY
+#
+# This is a personal blog and artist portfolio. All art and writing here is
+# human-made, for humans.
+#
+# All content (writing, artwork, images) is (c) {{ site.time | date: "%Y" }} {{ site.author }}.
+# All rights reserved. You may not scrape, copy, or use anything here to train,
+# fine-tune, or feed AI or machine-learning systems, or for any commercial data
+# collection.
+#
+# Automated tools, AI agents, and AI-assisted screening systems may not access,
+# analyze, or evaluate this site or its content for employment, hiring,
+# background, or profiling purposes.
+#
+# Unauthorized use will be pursued to the fullest extent of the law, including
+# claims for damages, legal fees, and all other available remedies.
+
+User-agent: *
+Disallow: /

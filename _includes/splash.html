@@ -1,0 +1,14 @@
+<div class="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title">
+  <div class="splash-panel">
+    <h1 id="splash-title">HUMANS ONLY</h1>
+    <p>Humans Welcome<br>
+    This is my personal blog and artist portfolio, All art and writing here is human-made, for humans.</p>
+    <p>All content (writing, artwork, images) is &copy; {{ site.time | date: "%Y" }} {{ site.author }}. All rights reserved. You may not scrape, copy, or use anything here to train, fine-tune, or feed AI or machine-learning systems, or for any commercial data collection.</p>
+    <p>Automated tools, AI agents, and AI-assisted screening systems may not access, analyze, or evaluate this site or its content for employment, hiring, background, or profiling purposes.</p>
+    <p>By continuing, you confirm you're a human visitor and agree to these terms. Unauthorized use will be pursued to the fullest extent of the law, including claims for damages, legal fees, and all other available remedies.</p>
+    <p class="splash-actions">
+      <button type="button" id="splash-enter">[Enter]</button>
+      <a href="{{ '/goodbye/' | relative_url }}">[Leave]</a>
+    </p>
+  </div>
+</div>

@@ -1,7 +1,21 @@
 title: Latt's Blog
+author: Latt Vines
 url: "https://lattvines.github.io"
 baseurl: "/LattsBlog"
-permalink: /:categories/:year/:month/:day/:title/
+permalink: /:year/:month/:day/:title/
+
+collections:
+  art:
+    output: true
+    permalink: /art/:name/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: art }
+    values: { layout: art }
+  - scope: { path: "" }
+    values: { layout: page }
 
 plugins:
   - jekyll-feed

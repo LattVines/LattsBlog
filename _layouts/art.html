@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<article class="art-view">
+  <img class="art-full" src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}">
+  {% assign desc = content | strip %}
+  {% if desc != "" %}
+  <div class="art-desc">
+    {{ content }}
+  </div>
+  {% endif %}
+  <p class="back-link"><a href="{{ '/art/' | relative_url }}">&larr; back to art</a></p>
+</article>
