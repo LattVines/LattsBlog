@@ -359,9 +359,6 @@ html.gate .splash {
   text-decoration: none;
 }
 
-.splash-actions button:hover,
-.splash-actions a:hover { color: var(--orange); }
-
 @keyframes splash-in {
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }

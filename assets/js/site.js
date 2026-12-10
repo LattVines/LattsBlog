@@ -12,7 +12,7 @@
     });
   }
 
-  /* ---------- Menu letter heat ----------
+  /* ---------- Letter heat (menu, blog title, splash Enter/Leave) ----------
      Each letter has its own temperature (0 = orange, 1 = white-hot).
      The letter under the cursor heats to white, neighbours get warm, and
      letters heat up fast but cool down slowly. */
@@ -21,20 +21,23 @@
   var HEAT_UP = 0.35;      // fraction of the gap closed per frame when heating
   var COOL_DOWN = 0.045;   // ...and when cooling
 
-  var nav = document.querySelector('.site-nav');
-  if (nav) initHeat(nav);
+  var HEAT_TARGETS = '.site-nav a, .site-title, .splash-actions a, .splash-actions button';
 
-  function initHeat(nav) {
+  initHeat(document.querySelectorAll(HEAT_TARGETS));
+  var navEl = document.querySelector('.site-nav');
+  if (navEl) navEl.classList.add('heat');
+
+  function initHeat(links) {
     var letters = [];
     var running = false;
     var last = 0;
 
-    var links = nav.querySelectorAll('a');
     for (var i = 0; i < links.length; i++) setupLink(links[i]);
-    nav.classList.add('heat');
 
     function setupLink(a) {
       var text = a.textContent.trim();
+      var m = getComputedStyle(a).color.match(/\d+/g) || [255, 127, 17];
+      var base = [+m[0], +m[1], +m[2]];
       var mine = [];
       a.setAttribute('aria-label', text);
       a.textContent = '';
@@ -43,7 +46,7 @@
         span.setAttribute('aria-hidden', 'true');
         span.textContent = text[j];
         a.appendChild(span);
-        var L = { el: span, heat: 0, target: 0 };
+        var L = { el: span, heat: 0, target: 0, base: base };
         mine.push(L);
         letters.push(L);
       }
@@ -87,10 +90,11 @@
     function paint(L) {
       var h = L.heat;
       if (h <= 0) { L.el.style.color = ''; L.el.style.textShadow = ''; return; }
-      // orange -> yellow-orange -> white
-      var g = Math.round(127 + 128 * h);
-      var b = Math.round(17 + 238 * h * h);
-      L.el.style.color = 'rgb(255,' + g + ',' + b + ')';
+      // element's own colour -> hot orange -> yellow-orange -> white
+      var hot = [255, 127 + 128 * h, 17 + 238 * h * h];
+      var t = Math.min(1, h * 3);
+      var c = [0, 1, 2].map(function (k) { return Math.round(L.base[k] + (hot[k] - L.base[k]) * t); });
+      L.el.style.color = 'rgb(' + c.join(',') + ')';
       L.el.style.textShadow =
         '0 0 ' + (3 + 4 * h).toFixed(1) + 'px rgba(255,140,20,' + (0.9 * h).toFixed(2) + '),' +
         '0 0 ' + (6 + 9 * h).toFixed(1) + 'px rgba(255,90,0,' + (0.6 * h).toFixed(2) + ')';
