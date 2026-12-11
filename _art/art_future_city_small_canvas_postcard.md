@@ -1,6 +1,6 @@
 ---
 title: canvas postcard
-image: /assets/images/art/sample-square.svg
-date: 2026-12-011
+image: /assets/images/art/future-city-postcard.jpg
+date: 2026-12-11
 ---
 acrylic on canvas board postcard-size.
