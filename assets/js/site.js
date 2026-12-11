@@ -21,7 +21,7 @@
   var HEAT_UP = 0.35;      // fraction of the gap closed per frame when heating
   var COOL_DOWN = 0.045;   // ...and when cooling
 
-  var HEAT_TARGETS = '.site-nav a, .site-title, .splash-actions a, .splash-actions button';
+  var HEAT_TARGETS = '.site-nav a, .site-title, .splash-actions a, .splash-actions button, .art-filter button';
 
   initHeat(document.querySelectorAll(HEAT_TARGETS));
   var navEl = document.querySelector('.site-nav');
@@ -36,9 +36,16 @@
 
     function setupLink(a) {
       var text = a.textContent.trim();
-      var m = getComputedStyle(a).color.match(/\d+/g) || [255, 127, 17];
-      var base = [+m[0], +m[1], +m[2]];
       var mine = [];
+      var base = [255, 127, 17];
+      // Re-read the element's own colour (e.g. after an art filter changes selection)
+      function readBase() {
+        var m = getComputedStyle(a).color.match(/\d+/g) || [255, 127, 17];
+        base = [+m[0], +m[1], +m[2]];
+        for (var k = 0; k < mine.length; k++) mine[k].base = base;
+      }
+      readBase();
+      a._heatRebase = readBase;
       a.setAttribute('aria-label', text);
       a.textContent = '';
       for (var j = 0; j < text.length; j++) {
@@ -60,7 +67,12 @@
         kick();
       });
       a.addEventListener('mouseleave', function () { setAll(0); });
-      a.addEventListener('focus', function () { setAll(1); });
+      a.addEventListener('focus', function () {
+        // keyboard focus only, so a clicked button doesn't stay white-hot
+        var kb = true;
+        try { kb = a.matches(':focus-visible'); } catch (e) {}
+        if (kb) setAll(1);
+      });
       a.addEventListener('blur', function () { setAll(0); });
     }
 
@@ -158,6 +170,25 @@
   }
   window.addEventListener('load', layoutAll);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutAll);
+
+  /* ---------- Art filter (all | canvas | digital) ---------- */
+  var filterBtns = document.querySelectorAll('.art-filter button');
+  for (var f = 0; f < filterBtns.length; f++) {
+    filterBtns[f].addEventListener('click', function () {
+      var want = this.getAttribute('data-filter');
+      for (var i = 0; i < filterBtns.length; i++) {
+        var on = filterBtns[i] === this;
+        filterBtns[i].classList.toggle('is-selected', on);
+        filterBtns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (filterBtns[i]._heatRebase) filterBtns[i]._heatRebase();
+      }
+      var cards = document.querySelectorAll('.masonry .card-art');
+      for (var j = 0; j < cards.length; j++) {
+        cards[j].hidden = want !== 'all' && cards[j].getAttribute('data-medium') !== want;
+      }
+      layoutAll();
+    });
+  }
 
   var timer;
   window.addEventListener('resize', function () {

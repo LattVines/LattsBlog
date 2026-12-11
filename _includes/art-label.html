@@ -1,0 +1,4 @@
+{%- assign m = include.piece.medium | downcase -%}
+{%- if m == "digital" -%}Digital
+{%- elsif m == "canvas" -%}Canvas{% if include.piece.price %} | ${{ include.piece.price }}{% endif %}
+{%- endif -%}

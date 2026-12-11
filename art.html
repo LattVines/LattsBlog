@@ -3,11 +3,20 @@ layout: default
 title: art
 permalink: /art/
 ---
+<div class="art-filter" role="group" aria-label="Filter art">
+  <button type="button" data-filter="all" class="is-selected" aria-pressed="true">all</button>
+  <span class="sep" aria-hidden="true">|</span>
+  <button type="button" data-filter="canvas" aria-pressed="false">canvas</button>
+  <span class="sep" aria-hidden="true">|</span>
+  <button type="button" data-filter="digital" aria-pressed="false">digital</button>
+</div>
 <div class="masonry">
   {% assign pieces = site.art | sort: "date" | reverse %}
   {% for piece in pieces %}
-  <a class="card card-image card-art" href="{{ piece.url | relative_url }}">
+  {% capture label %}{% include art-label.html piece=piece %}{% endcapture %}
+  <a class="card card-image card-art" href="{{ piece.url | relative_url }}" data-medium="{{ piece.medium | downcase }}">
     <div class="card-media"><img src="{{ piece.image | relative_url }}" alt="{{ piece.title | escape }}" loading="lazy"></div>
+    {% if label != "" %}<p class="art-label">{{ label }}</p>{% endif %}
   </a>
   {% endfor %}
 </div>

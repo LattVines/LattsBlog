@@ -3,9 +3,11 @@ layout: default
 ---
 <article class="art-view">
   <img class="art-full" src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}">
+  {% capture label %}{% include art-label.html piece=page %}{% endcapture %}
   {% assign desc = content | strip %}
-  {% if desc != "" %}
+  {% if desc != "" or label != "" %}
   <div class="art-desc">
+    {% if label != "" %}<p class="art-label">{{ label }}</p>{% endif %}
     {{ content }}
   </div>
   {% endif %}
