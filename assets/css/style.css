@@ -89,20 +89,22 @@ a { color: var(--orange); }
   min-height: 150px;
 }
 
-/* Blur for content scrolling under the header. Reaches past the rough
-   bottom edge and fades out, so content comes into focus as it emerges. */
+/* Blur for content scrolling under the header. Stops at the graphic's
+   rough bottom edge (opaque to ~136px, gone by ~144px in header.png), with
+   a short fade across that jagged band. min() covers headers shorter than
+   the graphic, where the graphic is clipped at the header's bottom. */
 .site-header::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: calc(100% + 50px);
+  height: min(100%, 142px);
   pointer-events: none;
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 75px), transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 75px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 6px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 6px), transparent 100%);
 }
 
 /* Header graphic sits above the blur layer so the graphic itself stays sharp */
