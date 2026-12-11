@@ -45,7 +45,12 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html, body { margin: 0; }
+html, body {
+  margin: 0;
+  /* No rubber-band bounce at the page ends, so the footer stays pinned
+     to the bottom of the screen once it's fully in view */
+  overscroll-behavior-y: none;
+}
 
 body {
   font-family: var(--font);
