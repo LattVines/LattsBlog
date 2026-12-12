@@ -1,7 +1,7 @@
 ---
 title: Frogman Again
 image: /assets/images/art/frogmanagain.jpg
-date: 2026-12-10 02:00
+date: 2026-12-10 10:30
 medium: digital
 ---
 

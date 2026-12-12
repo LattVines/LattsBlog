@@ -1,7 +1,7 @@
 ---
 title: Forest Spider Thing
 image: /assets/images/art/forestSpiderThing.jpg
-date: 2026-12-10 09:00
+date: 2026-12-10 18:30
 medium: digital
 ---
 

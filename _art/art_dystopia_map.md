@@ -1,7 +1,7 @@
 ---
 title: Dystopia Map
 image: /assets/images/art/DistopiaMap.jpg
-date: 2026-12-10 11:00
+date: 2026-12-10 22:00
 medium: digital
 ---
 
