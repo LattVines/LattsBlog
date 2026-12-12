@@ -171,7 +171,7 @@
   window.addEventListener('load', layoutAll);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutAll);
 
-  /* ---------- Art filter (all | canvas | digital) ---------- */
+  /* ---------- Art filter (all | traditional | digital) ---------- */
   var filterBtns = document.querySelectorAll('.art-filter button');
   for (var f = 0; f < filterBtns.length; f++) {
     filterBtns[f].addEventListener('click', function () {

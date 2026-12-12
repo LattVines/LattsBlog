@@ -1,4 +1,13 @@
-{%- assign m = include.piece.medium | downcase -%}
-{%- if m == "digital" -%}Digital
-{%- elsif m == "canvas" -%}Canvas{% if include.piece.price %} | ${{ include.piece.price }}{% endif %}
-{%- endif -%}
+{%- comment -%}
+  Builds "Traditional | 8x10 in | $250" from optional front matter:
+  medium (traditional | digital), size, price. Each part is skipped if
+  blank; price never shows on digital pieces.
+{%- endcomment -%}
+{%- assign p = include.piece -%}
+{%- assign m = p.medium | downcase | strip -%}
+{%- assign parts = "" | split: "" -%}
+{%- if m == "traditional" -%}{%- assign parts = parts | push: "Traditional" -%}
+{%- elsif m == "digital" -%}{%- assign parts = parts | push: "Digital" -%}{%- endif -%}
+{%- if p.size -%}{%- assign s = p.size | append: "" | strip -%}{%- if s != "" -%}{%- assign parts = parts | push: s -%}{%- endif -%}{%- endif -%}
+{%- if p.price and m != "digital" -%}{%- assign pr = p.price | append: "" | strip | remove_first: "$" -%}{%- if pr != "" -%}{%- assign pr = "$" | append: pr -%}{%- assign parts = parts | push: pr -%}{%- endif -%}{%- endif -%}
+{{- parts | join: " | " -}}

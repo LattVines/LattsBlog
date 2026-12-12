@@ -276,7 +276,7 @@ a { color: var(--orange); }
 /* hidden attribute must beat .card { display: block } (art filter) */
 .card[hidden] { display: none; }
 
-/* "Canvas | $250" / "Digital" */
+/* "Traditional | 8x10 in | $250" / "Digital" */
 .art-label {
   margin: 12px 0 0;
   font-size: 18px;
@@ -284,7 +284,7 @@ a { color: var(--orange); }
   color: var(--grey);
 }
 
-/* all | canvas | digital */
+/* all | traditional | digital */
 .art-filter {
   display: flex;
   justify-content: flex-end;
