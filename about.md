@@ -8,4 +8,4 @@ Engineer, artist, game designer, public library servant. My degree is in Compute
 I do not know where it all goes from here, but I am trying to refocus what I can do in the real world. I am now making art on canvas insteaad of in pixels. I am reading more. Trying to decide on how much of a Luddite I want to become. [Is It O.K. To Be A Luddite?](https://archive.nytimes.com/www.nytimes.com/books/97/05/18/reviews/pynchon-luddite.html)
 
 
-I created this blog to own my own space for posting my art and to encourage myself to write more in a public way. Thanks for visiting.
+I created this blog to control my own space for posting my art and to encourage myself to write more in a public way. Thanks for visiting.
