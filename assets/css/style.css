@@ -271,6 +271,21 @@ a { color: var(--orange); }
   overflow: hidden;
 }
 
+/* image post cards: title on the left, grey summary to its right */
+.card-caption {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-top: 12px;
+}
+.card-caption .card-title { margin: 0; flex: 0 1 auto; }
+.card-caption .card-summary {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  font-size: 18px;
+}
+
 .card-art .card-media { background: transparent; }
 
 /* hidden attribute must beat .card { display: block } (art filter) */
@@ -491,6 +506,7 @@ body.bare {
   .site-main { padding-top: 24px; padding-bottom: 60px; }
   .card-title { font-size: 24px; }
   .card-summary { font-size: 18px; }
+  .card-caption .card-summary { font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
